@@ -188,8 +188,20 @@ else
 fi
 
 echo "set ZSH to default"
-if [ "$SHELL" != "/usr/bin/zsh" ]; then
-    sudo chsh -s $(which zsh) $USER
+# Use a zsh path listed in /etc/shells; an unlisted path (e.g. /usr/sbin/zsh via
+# PATH order) makes pam_shells reject password logins (lockscreen, tty, DM).
+zsh_path=""
+for p in /usr/bin/zsh /bin/zsh; do
+    if [ -x "$p" ] && grep -qx "$p" /etc/shells; then
+        zsh_path="$p"
+        break
+    fi
+done
+current_shell=$(getent passwd "$(whoami)" | cut -d: -f7)
+if [ -z "$zsh_path" ]; then
+    echo "zsh not found in /etc/shells, skipping chsh"
+elif [ "$(basename "$current_shell")" != "zsh" ] || ! grep -qx "$current_shell" /etc/shells; then
+    sudo chsh -s "$zsh_path" "$(whoami)"
 fi
 
 sudo sysctl fs.inotify.max_user_watches=100000
