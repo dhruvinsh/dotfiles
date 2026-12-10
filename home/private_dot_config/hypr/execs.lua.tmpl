@@ -49,6 +49,12 @@ hl.on("hyprland.start", function()
   -- appearance: top bar, wallpaper
   run("waybar &")
 
+  -- {{ if not .personalmachine }}
+  if file_exists("/usr/bin/keepassxc") then
+    run("keepassxc --minimized &")
+  end
+  -- {{ end }}
+
   -- Quickshell draws the wallpaper with the depth effect (clock behind the subject)
   -- and the SUPER+W picker; without it, hyprpaper. wallpaper-manager persists the
   -- current wallpaper as a hyprpaper config, so hyprpaper paints it on the first

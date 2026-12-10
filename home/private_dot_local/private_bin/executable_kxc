@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+help() {
+  cat <<'EOF'
+kxc - get secrets from the running, unlocked KeePassXC app (like `op` or `bw`)
+
+USAGE
+  kxc [-u USER] [-f password|username] URL
+  kxc run [-u USER] [-f password|username] VAR=URL... -- COMMAND [ARGS...]
+  kxc -h | --help
+
+  URL   the entry's URL field in KeePassXC; a bare host means https://HOST
+  -u    pick the login with this username when several entries match
+  -f    field to return (default: password)
+
+EXAMPLES
+  kxc jira.example.com                  print the password
+  kxc -f username jira.example.com      print the username
+  kxc run JIRA_API_TOKEN=jira.example.com -- jira issue list
+                                        run one command with the secret in its env
+  kxc run A=a.example.com B=b.example.com -- ./deploy.sh
+
+EXIT CODES
+  0    ok
+  1    no matching entry, access denied, or KeePassXC locked / not running
+  2    bad usage
+  127  git-credential-keepassxc not installed (or COMMAND not found)
+
+HOW IT WORKS
+  Asks KeePassXC through Browser Integration (git-credential-keepassxc). KeePassXC
+  shows an "allow access?" prompt per request unless that entry was remembered for
+  the host. Nothing is cached or written to disk.
+
+FOR AGENTS
+  - Use `kxc run VAR=URL -- COMMAND`. The secret goes into that one command's
+    environment and never into your output or context.
+  - Never print a secret: no bare `kxc URL` whose output you read, no echo, no
+    files, no logs, no passing it as a command-line argument (visible in `ps`).
+  - A call may need the human to approve a prompt or unlock KeePassXC. On exit 1,
+    stop and ask them; don't retry in a loop.
+  - Don't work around kxc (keepassxc-cli, the .kdbx file, Secret Service).
+  - If you don't know an entry's URL, ask; don't guess.
+EOF
+}
+
+usage() {
+  help | awk '/^USAGE/ { on = 1; next } on && /^$/ { exit } on' >&2
+  echo "see: kxc --help" >&2
+  exit 2
+}
+
+fetch() {
+  local url=$1 request response value
+  [[ $url == *://* ]] || url="https://$url"
+  request="url=$url"$'\n'
+  [[ -z $user ]] || request+="username=$user"$'\n'
+  if ! response=$(printf '%s' "$request" | git-credential-keepassxc get); then
+    echo "kxc: no credential for $url (KeePassXC running and unlocked? access denied? entry URL set?)" >&2
+    return 1
+  fi
+  value=$(printf '%s\n' "$response" | awk -v key="$field=" 'index($0, key) == 1 { print substr($0, length(key) + 1); exit }')
+  if [[ -z $value ]]; then
+    echo "kxc: entry for $url has no $field" >&2
+    return 1
+  fi
+  printf '%s\n' "$value"
+}
+
+case ${1-} in
+  -h | --help) help && exit 0 ;;
+esac
+
+mode="get"
+if [[ ${1-} == run ]]; then
+  mode=run
+  shift
+fi
+
+field=password
+user=
+while getopts 'u:f:h' opt; do
+  case $opt in
+    u) user=$OPTARG ;;
+    f) field=$OPTARG ;;
+    h) help && exit 0 ;;
+    *) usage ;;
+  esac
+done
+shift $((OPTIND - 1))
+[[ $field == password || $field == username ]] || usage
+
+if ! command -v git-credential-keepassxc >/dev/null; then
+  echo "kxc: git-credential-keepassxc not found (installed by mise)" >&2
+  exit 127
+fi
+
+if [[ $mode == get ]]; then
+  [[ $# -eq 1 ]] || usage
+  fetch "$1"
+  exit
+fi
+
+pairs=()
+while [[ $# -gt 0 && $1 != -- ]]; do
+  [[ $1 =~ ^[A-Za-z_][A-Za-z0-9_]*=.+$ ]] || usage
+  pairs+=("$1")
+  shift
+done
+[[ ${1-} == -- && $# -ge 2 && ${#pairs[@]} -gt 0 ]] || usage
+shift
+
+for pair in "${pairs[@]}"; do
+  value=$(fetch "${pair#*=}") || exit 1
+  export "${pair%%=*}=$value"
+done
+exec "$@"

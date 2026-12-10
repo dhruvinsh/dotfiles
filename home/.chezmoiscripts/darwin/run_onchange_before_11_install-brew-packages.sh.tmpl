@@ -58,6 +58,9 @@ casks=(
     syncthing
     visual-studio-code
 )
+{{ if not .personalmachine -}}
+casks+=(keepassxc)
+{{ end -}}
 
 ############################
 # Installation starts here #

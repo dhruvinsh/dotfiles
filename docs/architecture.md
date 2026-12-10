@@ -93,6 +93,11 @@ script's content changes.
 - `nvidia-mode` — template-time NVIDIA detection: `display` | `compute` | `none`.
 - `python`, `mixture`, `hex2rgb` — helper snippets (e.g. python version resolution).
 - `lazygit.yml.tmpl` — themed config fragment.
+- `keepassxc/modify-ini.sh` — body of both `modify_keepassxc.ini.tmpl` scripts (Linux
+  `~/.config/keepassxc/`, macOS `~/Library/Application Support/keepassxc/`). POSIX awk (BSD awk on
+  macOS) pins `Browser/Enabled=true`, `Browser/AlwaysAllowAccess=false`, `FdoSecrets/Enabled=false`
+  (gnome-keyring stays the Secret Service provider) and the tray keys; the rest of KeePassXC's
+  self-rewritten ini passes through.
 
 ## Externals (`home/.chezmoiexternals/`)
 
@@ -109,6 +114,9 @@ drops `AppData`/`Documents`; non-Linux drops fontconfig/wallpaper/bash; non-macO
 `Library`/darwin; non-Arch drops arch scripts + `hypr`, `uwsm`, `swaync`, `swayosd`,
 `waybar`, `wlogout`, `yay`, `Thunar`, `quickshell`, and
 `.local/bin/{__wlogout.sh,waybar-updates.sh,theme-mode,wallpaper-depth}`;
+KeePassXC files (`.config/keepassxc`, `.local/bin/kxc`, macOS `Library/Application
+Support/keepassxc`) only kept on Arch or
+macOS work machines (`not .personalmachine`);
 `networkmanager-dmenu` only kept on Arch or Ubuntu desktop; non-Ubuntu/non-Fedora drop their
 script dirs; `.local/share/**` only kept on Ubuntu desktop. Per-machine:
 `.config/teams-for-linux` dropped unless `lookPath "teams-for-linux"` finds it.
@@ -139,6 +147,14 @@ script dirs; `.local/share/**` only kept on Ubuntu desktop. Per-machine:
 - **System:** pacman, yay (Lua `init.lua` + `policy.lua` + `hooks/`; state in
   `~/.local/state/yay`), gtk-2.0/3.0 (3.0 omits `gtk-application-prefer-dark-theme` on Arch so
   `theme-mode` can switch GTK3 apps), `dot_Xresources`
+- **Secrets (work machines only):** KeePassXC (Arch `14_install-arch-work`, macOS cask gated on
+  `not .personalmachine`; vault `.kdbx` synced by Syncthing, not in
+  the repo). `modify_keepassxc.ini.tmpl` per OS (see `.chezmoitemplates/keepassxc/`). Browser add-ons are
+  linked by hand (KeePassXC → Browser Integration). Hyprland autostarts
+  `keepassxc --minimized`. `~/.local/bin/kxc` (KeePassXC's `op`/`bw`; guide for humans and agents in
+  `kxc --help`): `kxc URL` prints one entry field, `kxc run VAR=URL… -- CMD` puts secrets only in
+  that command's env. Reads from the unlocked app through `git-credential-keepassxc` (mise
+  `cargo:`, Arch/macOS work machines, source-built). The age-encrypted jira/litellm blobs still exist.
 - **GUI apps:** Thunar (Arch; custom actions in `uca.xml.tmpl`), teams-for-linux
   (`modify_private_config.json` — jq sets only
   `appearance.followSystemTheme=true`, rest of the app's config untouched)

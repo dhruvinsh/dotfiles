@@ -57,6 +57,12 @@ Library/**
 .local/bin/wallpaper-depth
 .config/quickshell
 {{ end -}}
+
+{{ if or .personalmachine (not (or .archlinux (eq .chezmoi.os "darwin"))) -}}
+.config/keepassxc
+.local/bin/kxc
+Library/Application Support/keepassxc
+{{ end -}}
 {{ if not (lookPath "teams-for-linux") -}}
 .config/teams-for-linux
 {{ end -}}

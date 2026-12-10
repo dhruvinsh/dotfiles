@@ -49,6 +49,9 @@ glab                                                  = "latest"
 glow                                                  = "latest"
 herdr                                                 = "latest"
 just                                                  = "latest"
+{{ if and (not .personalmachine) (or .archlinux (eq .chezmoi.os "darwin")) -}}
+"cargo:git-credential-keepassxc"                      = { version = "latest", features = ["notification"] }
+{{ end -}}
 pandoc                                                = "latest"
 starship                                              = "latest"
 television                                            = "latest"
