@@ -9,12 +9,14 @@
 {{- $p := $all -}}
 {{- if hasKey $all .variant }}{{ $p = index $all .variant }}{{ end -}}
 {{- $dark := eq .variant "dark" -}}
-{{- $black := ternary $p.surface1 $p.subtext1 $dark -}}
+{{- $black := $p.surface1 -}}
 {{- $white := ternary $p.subtext0 $p.surface2 $dark -}}
 {{- $brblack := ternary $p.surface2 $p.subtext0 $dark -}}
 {{- $brwhite := ternary $p.subtext1 $p.surface1 $dark -}}
 # bright yellow/blue/magenta (11-13) carry peach/lavender/mauve: the starship
 # prompt uses ANSI slots only, so it follows whatever theme the terminal shows.
+# black (0) is surface1 in light too: fzf, lazygit and tmux use it as a subtle
+# background that works in both modes.
 palette = 0={{ $black | trimPrefix "#" }}
 palette = 1={{ $p.red | trimPrefix "#" }}
 palette = 2={{ $p.green | trimPrefix "#" }}

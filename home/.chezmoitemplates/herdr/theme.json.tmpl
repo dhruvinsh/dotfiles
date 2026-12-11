@@ -6,12 +6,15 @@
   Terminal ANSI follows Catppuccin's own Latte/Mocha mapping, except bright
   yellow/blue/magenta, which carry peach/lavender/mauve for the starship prompt
   (it uses ANSI slots only, so it follows light/dark with the theme).
+  Black (slot 0) is surface1 in both variants, not Latte's dark grey: CLI configs
+  (fzf, lazygit, tmux) use it as the one subtle background that works in light
+  and dark.
 */ -}}
 {{- $all := includeTemplate (print "colors/" .name ".jsonc.tmpl") | fromJsonc -}}
 {{- $p := $all -}}
 {{- if hasKey $all .variant }}{{ $p = index $all .variant }}{{ end -}}
 {{- $dark := eq .variant "dark" -}}
-{{- $black := ternary $p.surface1 $p.subtext1 $dark -}}
+{{- $black := $p.surface1 -}}
 {{- $white := ternary $p.subtext1 $p.surface2 $dark -}}
 {{- $brblack := ternary $p.surface2 $p.subtext0 $dark -}}
 {{- $brwhite := ternary $p.subtext0 $p.surface1 $dark -}}
