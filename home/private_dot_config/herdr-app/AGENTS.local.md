@@ -14,7 +14,23 @@ Only these are managed; everything else here is Herdr's and stays unmanaged:
 - `mods/prefix/`, `AGENTS.local.md`: plain files. After editing here, `chezmoi re-add` them.
   (`*.d.ts` and `jsconfig.json` in mod folders are Herdr's and ignored.)
 
-A new mod or layout of mine: `chezmoi add` it. Check with `chezmoi diff ~/.config/herdr-app`.
+A new mod or layout of mine: `chezmoi add` it. Check drift with `chezmoi status ~/.config/herdr-app`
+or `chezmoi diff -r ~/.config/herdr-app` (`chezmoi diff` on a folder without `-r` shows nothing).
+
+### Bringing local edits back to chezmoi
+
+I sometimes change things here directly. After any change in this folder, **ask me whether to bring
+it back to chezmoi before doing it**; don't sync on your own, and if I say no, leave the source alone.
+If yes, by file kind:
+
+- Plain files (`mods/*`, `AGENTS.local.md`, a new mod/layout): `chezmoi re-add <file>`, or
+  `chezmoi add <file>` if it isn't managed yet.
+- `keys.json` / `settings.json`: never `re-add` (it would replace the modify template with this
+  machine's full file). Add the binding/key as a `setValueAtPath` line in `modify_keys.json` /
+  `modify_settings.json` in the source instead.
+- `themes/dotfiles-*.json`: edit `.chezmoitemplates/herdr/theme.json.tmpl` (or the colour scheme).
+
+Then `chezmoi status ~/.config/herdr-app` should be empty. Committing is a separate ask.
 
 ## Setup notes
 
