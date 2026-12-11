@@ -3,6 +3,10 @@
   and fish config.fish). Shared by every shell, so the theme lives in one place.
   No `#` comment lines in the rendered file: fish's CTRL-T/ALT-C joins it into one
   line and everything after a `#` would be dropped. Use template comments only.
+  Colours are the terminal's ANSI slots (-1 = default fg/bg, 1 = red, and in the
+  dotfiles themes 11 = peach, 12 = lavender, 13 = mauve), on fzf's 16-colour
+  base, so they follow the terminal theme through light/dark. No slot is a
+  subtle background in both modes, so selected lines get lavender text instead.
 */ -}}
 --highlight-line
 --info=inline-right
@@ -10,16 +14,19 @@
 --layout=reverse
 --border=none
 --multi
+--color=16
 --color=bg+:-1
 --color=bg:-1
---color=fg+:{{ .colorScheme.text }}
---color=fg:{{ .colorScheme.text }}
---color=header:{{ .colorScheme.red }}
---color=hl+:{{ .colorScheme.red }}
---color=hl:{{ .colorScheme.red }}
---color=info:{{ .colorScheme.mauve }}
---color=marker:{{ .colorScheme.lavender }}
---color=pointer:{{ .colorScheme.rosewater }}
---color=prompt:{{ .colorScheme.mauve }}
---color=selected-bg:{{ .colorScheme.surface1 }}
---color=spinner:{{ .colorScheme.rosewater }}
+--color=gutter:-1
+--color=fg+:-1
+--color=fg:-1
+--color=header:1
+--color=hl+:1
+--color=hl:1
+--color=info:13
+--color=marker:12
+--color=pointer:11
+--color=prompt:13
+--color=selected-fg:12
+--color=selected-bg:-1
+--color=spinner:11
