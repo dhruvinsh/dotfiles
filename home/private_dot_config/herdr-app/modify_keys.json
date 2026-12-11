@@ -1,0 +1,18 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  keys.json is Herdr's full key table, and its defaults differ per OS (cmd on
+  macOS). Only add my own bindings on top of whatever Herdr generated here.
+  No file yet: write nothing, so Herdr creates its defaults on first start;
+  the next `chezmoi apply` adds these.
+*/ -}}
+{{- if .chezmoi.stdin -}}
+{{- $orig := fromJson .chezmoi.stdin -}}
+{{- $s := fromJson .chezmoi.stdin -}}
+{{- /* tmux-style prefix: see mods/prefix */ -}}
+{{- $s = setValueAtPath "global.ctrl-b" "mod.open:prefix" $s -}}
+{{- if eq (toJson $orig) (toJson $s) -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ toPrettyJson "  " $s }}
+{{ end -}}
+{{- end -}}

@@ -9,6 +9,9 @@
 README.org
 __pycache__/
 key.txt.age
+# Herdr rewrites its type files into every mod folder on start.
+.config/herdr-app/mods/*/*.d.ts
+.config/herdr-app/mods/*/jsconfig.json
 
 {{ if eq .chezmoi.os "windows" -}}
 .chezmoiscripts/non-windows/**

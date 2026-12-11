@@ -1,0 +1,22 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  Herdr's Settings screen and zoom keys rewrite settings.json, so pin only the
+  keys below and pass the rest through as Herdr wrote it. If nothing pinned
+  differs, the file is left byte-for-byte as is (no reorder churn in
+  `chezmoi diff`). No file yet: write just these keys; Herdr fills defaults.
+*/ -}}
+{{- $font := "Iosevka Nerd Font" -}}
+{{- $fontSize := 16 -}}
+{{- if eq .chassisType "laptop" }}{{ $fontSize = 14 }}{{ end -}}
+
+{{- $raw := .chezmoi.stdin | default "{}" -}}
+{{- $orig := fromJson $raw -}}
+{{- $s := fromJson $raw -}}
+{{- $s = setValueAtPath "font" $font $s -}}
+{{- $s = setValueAtPath "font_size" $fontSize $s -}}
+{{- $s = setValueAtPath "theme" (dict "light" "dotfiles-light" "dark" "dotfiles-dark") $s -}}
+{{- if and .chezmoi.stdin (eq (toJson $orig) (toJson $s)) -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ toPrettyJson "  " $s }}
+{{ end -}}
