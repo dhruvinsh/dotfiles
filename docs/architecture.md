@@ -40,7 +40,7 @@ script's content changes.
 - `run_onchange_after_91_zsh-completions.sh.tmpl` — generated zsh completions in `~/.zsh/completions` for mise-managed tools (`_mise _atuin _starship _just _gh`, `_t`; `_acli` only if acli still has `completion zsh`, dropped in 1.3.x), then drops `~/.zcompdump`
 - `run_onchange_after_94_tmux-plugin-pins.sh.tmpl` — re-clones TPM plugins pinned as `owner/repo#tag` in `~/.tmux.conf` when the checkout doesn't match (TPM never moves an installed plugin to a new pin)
 - `run_onchange_after_95_gh-config.sh` — `gh config set git_protocol ssh` + `telemetry disabled` (gh owns its `config.yml`)
-- `run_onchange_after_96_bat-cache.sh.tmpl` — `bat cache --build` so bat sees the `custom-bat` theme; re-runs when the theme source, `.colorScheme` or `bat --version` changes (a cache from another bat version breaks bat and delta) (skips if bat is absent)
+- `run_onchange_after_96_bat-cache.sh.tmpl` — `bat cache --build` so bat sees the `custom-bat` theme; re-runs when the theme source or `bat --version` changes (a cache from another bat version breaks bat and delta) (skips if bat is absent)
 
 ### `arch/`
 - `before_10-cleanup`, `before_11_install-arch-packages`, `before_12_install-arch-extra`,
@@ -74,8 +74,18 @@ script's content changes.
 ## Templates (`home/.chezmoitemplates/`)
 
 - `colors/*.jsonc.tmpl` — palette definitions per scheme; parsed in `.chezmoi.toml.tmpl`
-  into `.colorScheme.*` and re-injected into app configs (ghostty, lazygit, rofi,
-  waybar, hypr, …).
+  into `.colorScheme.*` and re-injected into GUI/desktop configs (rofi, waybar, hypr, …)
+  and the terminal themes.
+- **Terminal colour convention:** CLI configs (starship, zsh-syntax-highlighting,
+  zsh-autosuggestions, `LS_COLORS`, fzf, bat, delta, lazygit, tmux) use the terminal's 16
+  ANSI slots, never hex, so they follow whatever theme the terminal shows through light/dark
+  (also over ssh). The terminal themes (`herdr/theme.json.tmpl`, `ghostty/theme.conf.tmpl`,
+  Windows Terminal) carry the palette: bright yellow/blue/magenta = peach/lavender/mauve, and
+  black (slot 0) = surface1 in both variants, the one subtle background that works in both
+  modes. btop is the exception (hex-only themes; still the fixed `.colorScheme` palette).
+- `ghostty/theme.conf.tmpl`, `herdr/theme.json.tmpl` — light/dark terminal themes from the
+  scheme's palette file (called with `name` + `variant`); ghostty and Herdr switch between
+  them with the system appearance.
 - `gtk-colors.css` — shared GTK `@define-color` palette from `.colorScheme`, included by
   the waybar, swaync, swayosd, and wlogout `style.css.tmpl` files.
 - `encryption/{jira,geoclue}` — age-encrypted secret blobs; used via `| decrypt`.
@@ -92,7 +102,7 @@ script's content changes.
   rofi, dunst, and `theme-mode`.
 - `nvidia-mode` — template-time NVIDIA detection: `display` | `compute` | `none`.
 - `python`, `mixture`, `hex2rgb` — helper snippets (e.g. python version resolution).
-- `lazygit.yml.tmpl` — themed config fragment.
+- `lazygit.yml.tmpl` — themed config fragment (ANSI colour names).
 - `keepassxc/modify-ini.sh` — body of both `modify_keepassxc.ini.tmpl` scripts (Linux
   `~/.config/keepassxc/`, macOS `~/Library/Application Support/keepassxc/`). POSIX awk (BSD awk on
   macOS) pins `Browser/Enabled=true`, `Browser/AlwaysAllowAccess=false`, `FdoSecrets/Enabled=false`

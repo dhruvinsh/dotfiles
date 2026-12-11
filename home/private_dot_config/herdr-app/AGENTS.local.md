@@ -38,6 +38,9 @@ Then `chezmoi status ~/.config/herdr-app` should be empty. Committing is a separ
   `themes/dotfiles-light.json` and `dotfiles-dark.json` are rendered by chezmoi from that palette;
   `settings.json` → `"theme": {"light": "dotfiles-light", "dark": "dotfiles-dark"}`. No `appearance`
   line: it follows the system light/dark. (Catppuccin Frappé was tried and removed; don't bring it back.)
+  CLI tools (starship, zsh highlighting, fzf, bat, delta, lazygit, tmux) use the 16 ANSI slots only,
+  so they follow the theme. Two slots are deliberately not Catppuccin's: bright yellow/blue/magenta
+  are peach/lavender/mauve, and black is surface1 in light too (the subtle background). Keep both.
 - tmux-style prefix: `ctrl-b` (global in `keys.json`) runs `mod.open:prefix`. `mods/prefix/` is mine;
   the next key runs a command (tmux defaults: c, n/p, 1–9, % ", arrows/hjkl, ctrl-arrows resize,
   z, x, &, `,`, $, ( ), w/s, ?), and ctrl-b ctrl-b sends a literal ctrl-b to the terminal.
