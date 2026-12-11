@@ -1,0 +1,37 @@
+{{- /*
+  A Ghostty theme (themes/<name>.conf) from the chezmoi colour scheme.
+  Call with (dict "name" .colorScheme.name "variant" "light"|"dark").
+  A scheme with a "light"/"dark" split gives the matching half, a flat
+  (single-variant) scheme is used as is. ANSI mapping as in the Herdr theme
+  (herdr/theme.json.tmpl), bar dark white/bright white, kept as they were here.
+*/ -}}
+{{- $all := includeTemplate (print "colors/" .name ".jsonc.tmpl") | fromJsonc -}}
+{{- $p := $all -}}
+{{- if hasKey $all .variant }}{{ $p = index $all .variant }}{{ end -}}
+{{- $dark := eq .variant "dark" -}}
+{{- $black := ternary $p.surface1 $p.subtext1 $dark -}}
+{{- $white := ternary $p.subtext0 $p.surface2 $dark -}}
+{{- $brblack := ternary $p.surface2 $p.subtext0 $dark -}}
+{{- $brwhite := ternary $p.subtext1 $p.surface1 $dark -}}
+# bright yellow/blue/magenta (11-13) carry peach/lavender/mauve: the starship
+# prompt uses ANSI slots only, so it follows whatever theme the terminal shows.
+palette = 0={{ $black | trimPrefix "#" }}
+palette = 1={{ $p.red | trimPrefix "#" }}
+palette = 2={{ $p.green | trimPrefix "#" }}
+palette = 3={{ $p.yellow | trimPrefix "#" }}
+palette = 4={{ $p.blue | trimPrefix "#" }}
+palette = 5={{ $p.pink | trimPrefix "#" }}
+palette = 6={{ $p.teal | trimPrefix "#" }}
+palette = 7={{ $white | trimPrefix "#" }}
+palette = 8={{ $brblack | trimPrefix "#" }}
+palette = 9={{ $p.red | trimPrefix "#" }}
+palette = 10={{ $p.green | trimPrefix "#" }}
+palette = 11={{ $p.peach | trimPrefix "#" }}
+palette = 12={{ $p.lavender | trimPrefix "#" }}
+palette = 13={{ $p.mauve | trimPrefix "#" }}
+palette = 14={{ $p.teal | trimPrefix "#" }}
+palette = 15={{ $brwhite | trimPrefix "#" }}
+background = {{ $p.base | trimPrefix "#" }}
+foreground = {{ $p.text | trimPrefix "#" }}
+selection-background = {{ includeTemplate "mixture" (list $p.base $p.overlay2 0.2) | trimPrefix "#" }}
+selection-foreground = {{ $p.text | trimPrefix "#" }}

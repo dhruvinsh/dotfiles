@@ -3,7 +3,9 @@
   Call with (dict "name" .colorScheme.name "variant" "light"|"dark").
   Palettes use Catppuccin's key names; a scheme with a "light"/"dark" split
   gives the matching half, a flat (single-variant) scheme is used as is.
-  Terminal ANSI follows Catppuccin's own Latte/Mocha mapping.
+  Terminal ANSI follows Catppuccin's own Latte/Mocha mapping, except bright
+  yellow/blue/magenta, which carry peach/lavender/mauve for the starship prompt
+  (it uses ANSI slots only, so it follows light/dark with the theme).
 */ -}}
 {{- $all := includeTemplate (print "colors/" .name ".jsonc.tmpl") | fromJsonc -}}
 {{- $p := $all -}}
@@ -20,7 +22,7 @@
   "cursor": {{ $p.rosewater | quote }},
   "ansi": [
     {{ $black | quote }}, {{ $p.red | quote }}, {{ $p.green | quote }}, {{ $p.yellow | quote }}, {{ $p.blue | quote }}, {{ $p.pink | quote }}, {{ $p.teal | quote }}, {{ $white | quote }},
-    {{ $brblack | quote }}, {{ $p.red | quote }}, {{ $p.green | quote }}, {{ $p.yellow | quote }}, {{ $p.blue | quote }}, {{ $p.pink | quote }}, {{ $p.teal | quote }}, {{ $brwhite | quote }}
+    {{ $brblack | quote }}, {{ $p.red | quote }}, {{ $p.green | quote }}, {{ $p.peach | quote }}, {{ $p.lavender | quote }}, {{ $p.mauve | quote }}, {{ $p.teal | quote }}, {{ $brwhite | quote }}
   ],
   "colors": {
     "canvas": {{ $p.crust | quote }},

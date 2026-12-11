@@ -1,0 +1,27 @@
+# Get editor completions based on the config schema
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Colours are the terminal's own 16 ANSI slots, never hex: the terminal theme
+# (herdr-app, ghostty) repaints them when the system flips light/dark, so the
+# prompt follows with no detection code, on every OS, in tmux and over ssh.
+# Those themes put the palette's accents in three bright slots:
+#   bright-yellow = peach, bright-blue = lavender, bright-purple = mauve
+
+[character]
+success_symbol = "[❯](bright-yellow)"
+error_symbol = "[❯](bright-yellow)"
+vimcmd_symbol = "[❮](bold)" # For use with zsh-vi-mode
+
+[git_branch]
+style = "bold bright-purple"
+
+[directory]
+truncation_length = 4
+style = "bold bright-blue"
+fish_style_pwd_dir_length = 1
+truncate_to_repo = false
+
+[git_status]
+# iosevka font needs spacing
+deleted = '✘ '
+ahead = '⇡ '
