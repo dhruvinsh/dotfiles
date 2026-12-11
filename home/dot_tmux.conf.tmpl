@@ -1,22 +1,55 @@
-# ~/.tmux.conf · managed by chezmoi · palette: {{ .colorScheme.name }}/{{ .colorScheme.variant }}
+# ~/.tmux.conf · managed by chezmoi
 #
 # Load order matters: everything up to `run tpm` configures tmux and the
 # plugins (they read their options when TPM loads them).
 
 # ── Palette ─────────────────────────────────────────────────────────────────
-# catppuccin/tmux only fills in @thm_* when unset, so seeding them here points
-# the theme at the active chezmoi .colorScheme instead of its built-in flavor.
-# Plain `set` (not `-o`) so `tmux source` picks up a scheme switch.
+# catppuccin/tmux only fills in @thm_* when unset, so seeding them here replaces
+# its built-in flavor. The values are the terminal's ANSI slots, not hex, so the
+# status line follows the terminal theme through light/dark (also over ssh). In
+# the dotfiles terminal themes bright yellow/blue/magenta are peach/lavender/
+# mauve and black is the subtle surface in both modes.
 
-set -g @thm_bg {{ .colorScheme.base | quote }}
-set -g @thm_fg {{ .colorScheme.text | quote }}
-{{- range list
-      "rosewater" "flamingo" "pink" "mauve" "red" "maroon" "peach" "yellow"
-      "green" "teal" "sky" "sapphire" "blue" "lavender"
-      "subtext1" "subtext0" "overlay2" "overlay1" "overlay0"
-      "surface2" "surface1" "surface0" "mantle" "crust" }}
-set -g @thm_{{ regexReplaceAll "([0-9])$" . "_${1}" }} {{ index $.colorScheme . | quote }}
-{{- end }}
+set -g @thm_bg "default"
+set -g @thm_fg "default"
+set -g @thm_rosewater "brightyellow"
+set -g @thm_flamingo "magenta"
+set -g @thm_pink "magenta"
+set -g @thm_mauve "brightmagenta"
+set -g @thm_red "red"
+set -g @thm_maroon "red"
+set -g @thm_peach "brightyellow"
+set -g @thm_yellow "yellow"
+set -g @thm_green "green"
+set -g @thm_teal "cyan"
+set -g @thm_sky "cyan"
+set -g @thm_sapphire "blue"
+set -g @thm_blue "blue"
+set -g @thm_lavender "brightblue"
+set -g @thm_subtext_1 "default"
+set -g @thm_subtext_0 "default"
+set -g @thm_overlay_2 "brightblack"
+set -g @thm_overlay_1 "brightblack"
+set -g @thm_overlay_0 "brightblack"
+set -g @thm_surface_2 "brightblack"
+set -g @thm_surface_1 "black"
+set -g @thm_surface_0 "black"
+set -g @thm_mantle "default"
+
+# Text on the accent pills has no slot: it must be dark on the dark theme's
+# pastels and light on the light theme's saturated accents. tmux 3.8 theme
+# colours do that per client, from the background the terminal reports
+# (unknown counts as dark); older tmux gets plain black.
+{{- $all := includeTemplate (print "colors/" .colorScheme.name ".jsonc.tmpl") | fromJsonc }}
+{{- $dark := $all }}{{ if hasKey $all "dark" }}{{ $dark = index $all "dark" }}{{ end }}
+{{- $light := $all }}{{ if hasKey $all "light" }}{{ $light = index $all "light" }}{{ end }}
+%if "#{m/r:^(3[.]([89]|[1-9][0-9])|[4-9]),#{version}}"
+set -g dark-theme-black {{ $dark.crust | quote }}
+set -g light-theme-black {{ $light.base | quote }}
+set -g @thm_crust "themeblack"
+%else
+set -g @thm_crust "black"
+%endif
 
 # ── Terminal ────────────────────────────────────────────────────────────────
 # Panes keep TERM=xterm-256color so ssh to hosts without tmux/ghostty
