@@ -30,25 +30,30 @@ set -g @thm_subtext_1 "default"
 set -g @thm_subtext_0 "default"
 set -g @thm_overlay_2 "brightblack"
 set -g @thm_overlay_1 "brightblack"
-set -g @thm_overlay_0 "brightblack"
+set -g @thm_overlay_0 "black" # also a background (messages, menu selection)
 set -g @thm_surface_2 "brightblack"
 set -g @thm_surface_1 "black"
 set -g @thm_surface_0 "black"
 set -g @thm_mantle "default"
 
 # Text on the accent pills has no slot: it must be dark on the dark theme's
-# pastels and light on the light theme's saturated accents. tmux 3.8 theme
-# colours do that per client, from the background the terminal reports
-# (unknown counts as dark); older tmux gets plain black.
+# pastels and light on the light theme's saturated accents. Nor has the grey
+# pill behind inactive window numbers. tmux 3.8 theme colours do both per
+# client, from the background the terminal reports (unknown counts as dark);
+# older tmux gets plain black on white.
 {{- $all := includeTemplate (print "colors/" .colorScheme.name ".jsonc.tmpl") | fromJsonc }}
 {{- $dark := $all }}{{ if hasKey $all "dark" }}{{ $dark = index $all "dark" }}{{ end }}
 {{- $light := $all }}{{ if hasKey $all "light" }}{{ $light = index $all "light" }}{{ end }}
 %if "#{m/r:^(3[.]([89]|[1-9][0-9])|[4-9]),#{version}}"
 set -g dark-theme-black {{ $dark.crust | quote }}
 set -g light-theme-black {{ $light.base | quote }}
+set -g dark-theme-dark-grey {{ $dark.overlay2 | quote }}
+set -g light-theme-dark-grey {{ $light.overlay2 | quote }}
 set -g @thm_crust "themeblack"
+set -g @catppuccin_window_number_color "themedarkgrey"
 %else
 set -g @thm_crust "black"
+set -g @catppuccin_window_number_color "white"
 %endif
 
 # ── Terminal ────────────────────────────────────────────────────────────────
