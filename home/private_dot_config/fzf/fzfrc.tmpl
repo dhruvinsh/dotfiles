@@ -5,8 +5,8 @@
   line and everything after a `#` would be dropped. Use template comments only.
   Colours are the terminal's ANSI slots (-1 = default fg/bg, 1 = red, and in the
   dotfiles themes 11 = peach, 12 = lavender, 13 = mauve), on fzf's 16-colour
-  base, so they follow the terminal theme through light/dark. No slot is a
-  subtle background in both modes, so selected lines get lavender text instead.
+  base, so they follow the terminal theme through light/dark. 0 (black) is the
+  themes' subtle background in both modes.
 */ -}}
 --highlight-line
 --info=inline-right
@@ -27,6 +27,5 @@
 --color=marker:12
 --color=pointer:11
 --color=prompt:13
---color=selected-fg:12
---color=selected-bg:-1
+--color=selected-bg:0
 --color=spinner:11
