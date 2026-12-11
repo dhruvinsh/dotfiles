@@ -1,33 +1,35 @@
 gui:
   nerdFontsVersion: "3"
-  # lavender.yml from mocha
+  # Colours are the terminal's ANSI slots, not hex, so lazygit follows the
+  # terminal theme through light/dark. lazygit only knows the 8 base names;
+  # black is the dotfiles themes' subtle background in both modes.
   theme:
     activeBorderColor:
-      - {{ .colorScheme.lavender | quote }}
+      - blue
       - bold
     inactiveBorderColor:
-      - {{ .colorScheme.subtext0 | quote }}
+      - default
     searchingActiveBorderColor:
-      - {{ .colorScheme.yellow | quote }}
+      - yellow
     optionsTextColor:
-      - {{ .colorScheme.blue | quote }}
+      - blue
     selectedLineBgColor:
-      - {{ .colorScheme.surface0 | quote }}
+      - black
     inactiveViewSelectedLineBgColor:
-      - {{ .colorScheme.overlay0 | quote }}
+      - bold
     cherryPickedCommitFgColor:
-      - {{ .colorScheme.lavender | quote }}
+      - blue
     cherryPickedCommitBgColor:
-      - {{ .colorScheme.surface1 | quote }}
+      - black
     markedBaseCommitFgColor:
-      - {{ .colorScheme.blue | quote }}
+      - blue
     markedBaseCommitBgColor:
-      - {{ .colorScheme.yellow | quote }}
+      - yellow
     unstagedChangesColor:
-      - {{ .colorScheme.red | quote }}
+      - red
     defaultFgColor:
-      - {{ .colorScheme.text | quote }}
+      - default
     authorColors:
-      '*': {{ .colorScheme.lavender | quote }}
+      '*': blue
 
 # {{/* vim: set filetype=yaml: */}}
