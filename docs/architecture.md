@@ -82,7 +82,8 @@ script's content changes.
   (also over ssh). The terminal themes (`herdr/theme.json.tmpl`, `ghostty/theme.conf.tmpl`,
   Windows Terminal) carry the palette: bright yellow/blue/magenta = peach/lavender/mauve, and
   black (slot 0) = surface1 in both variants, the one subtle background that works in both
-  modes. btop is the exception (hex-only themes; still the fixed `.colorScheme` palette).
+  modes. btop is the exception: hex-only themes, so it keeps the fixed `.colorScheme` palette
+  and paints its own background (`theme_background = true`).
 - `ghostty/theme.conf.tmpl`, `herdr/theme.json.tmpl` — light/dark terminal themes from the
   scheme's palette file (called with `name` + `variant`); ghostty and Herdr switch between
   them with the system appearance.
