@@ -67,7 +67,7 @@ encryption = "age"
 {{- $templates := joinPath "home/.chezmoitemplates" }}
 
 {{/* python version */}}
-{{- $pythonVersion :=  includeTemplate ("python") "3.14" | quote   -}}
+{{- $pythonVersion :=  includeTemplate ("python") "3.15" | quote   -}}
 
 [data]
   personalmachine = {{ $personalmachine }}
