@@ -1,0 +1,9 @@
+-- Rex config, migrated from ~/.tmux.conf (prefix ctrl+b).
+
+-- Pass the prefix through to programs that use ctrl+b themselves.
+rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
+
+rex.bind("ctrl+b>r", "client.config.reload")                          -- tmux.conf:92
+rex.bind("ctrl+b>c", "client.tab.new")                                -- tmux.conf:97
+rex.bind("ctrl+b>shift+'", "pane.split", { direction = "down" })      -- tmux.conf:98
+rex.bind("ctrl+b>shift+5", "pane.split", { direction = "right" })     -- tmux.conf:99
